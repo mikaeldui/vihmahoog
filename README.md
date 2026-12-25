@@ -39,6 +39,8 @@ and [station field descriptions](https://www.ilmateenistus.ee/teenused/ilmainfo/
 
 ## Terminal example
 
+<img width="2112" height="1620" alt="image" src="https://github.com/user-attachments/assets/c470b822-0474-4290-bb05-98774a460f26" />
+
 Run `cargo run --example weather` in a Unicode- and colour-capable terminal
 (Rust 1.88 or newer is required for this example). It loads the forecast,
 warnings, Estonian observations and European city observations concurrently.
