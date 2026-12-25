@@ -1,0 +1,10 @@
+{
+  "name": "vihmahoog",
+  "image": "mcr.microsoft.com/devcontainers/rust:1",
+  "customizations": {
+    "vscode": {
+      "extensions": ["rust-lang.rust-analyzer"]
+    }
+  },
+  "postCreateCommand": "rustup component add rustfmt clippy"
+}
