@@ -1,2 +1,43 @@
 # vihmahoog
-A Rust library for the Estonian Environment Agency Weather Services
+
+A strongly typed asynchronous Rust client for the Estonian Environment Agency
+Weather Services' XML feeds.
+
+```toml
+[dependencies]
+vihmahoog = "0"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+```rust,no_run
+use vihmahoog::Client;
+
+#[tokio::main]
+async fn main() -> Result<(), vihmahoog::Error> {
+    let client = Client::new();
+    let observations = client.observations().await?;
+    for station in observations.stations {
+        println!("{}: {:?} °C", station.name, station.airtemperature);
+    }
+    let forecast = client.forecast().await?;
+    let warnings = client.warnings().await?;
+    let cities = client.european_cities().await?;
+    Ok(())
+}
+```
+
+Missing measurements are represented by `Option`, not zero. Timestamps are
+Unix seconds, forecast dates use `chrono::NaiveDate`, and European city
+weather codes and visibility descriptions are retained as published. The
+client reports HTTP, XML, and unexpected-root errors; `Client::with_http_client`
+accepts a configured `reqwest::Client` for timeouts and proxies.
+
+The agency requires users of the data to credit the **Estonian Environment
+Agency** and link to [ilmateenistus.ee](https://www.ilmateenistus.ee/).
+See the [feed documentation](https://www.ilmateenistus.ee/teenused/ilmainfo/?lang=en)
+and [station field descriptions](https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/).
+
+Run `cargo test` for offline tests or `cargo test -- --ignored` to check the
+live feeds. A successful push to the default branch publishes version
+`0.<run number>.<run attempt>` using the repository's `CARGO_REGISTRY_TOKEN`
+secret.
