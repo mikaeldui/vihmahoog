@@ -37,6 +37,26 @@ Agency** and link to [ilmateenistus.ee](https://www.ilmateenistus.ee/).
 See the [feed documentation](https://www.ilmateenistus.ee/teenused/ilmainfo/?lang=en)
 and [station field descriptions](https://www.ilmateenistus.ee/teenused/ilmainfo/eesti-vaatlusandmed-xml/).
 
+## Terminal example
+
+Run `cargo run --example weather` in a Unicode- and colour-capable terminal
+(Rust 1.88 or newer is required for this example). It loads the forecast,
+warnings, Estonian observations and European city observations concurrently.
+Press `/` to search the places published in those feeds, use the arrow keys
+and Enter to select one, `w` to read warnings, `r` to refresh, and `q` to quit.
+Use the up/down arrows to scroll the forecast or warnings. Search is local to
+the downloaded feeds, not a general-purpose geocoder.
+
+On startup the example asks **ipwho.is** for an approximate IP-based location;
+that service receives your IP address. This is not GPS and can be inaccurate,
+especially with a VPN. Pass `--no-location` to skip this request and start with
+the national forecast instead. In Estonia the app selects the closest forecast
+place that can be matched to an observation station; elsewhere it tries the
+reported European city. If location fails or has no match, it displays the
+Estonian national forecast. European cities have observations only, not local
+forecasts. Later dates may contain only national forecasts; the app labels
+these accordingly rather than presenting them as local predictions.
+
 Run `cargo test` for offline tests or `cargo test -- --ignored` to check the
 live feeds. A successful push to the default branch publishes version
 `0.<run number>.<run attempt>` using the repository's `CARGO_REGISTRY_TOKEN`
